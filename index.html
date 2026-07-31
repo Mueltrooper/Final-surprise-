@@ -328,7 +328,7 @@
             background-color: #000;
         }
 
-        /* 2. Middle Row Layout: Left Column (5 Photos) - Text Center - Right Column (5 Photos) */
+        /* 2. Middle Row Layout */
         .content-row {
             display: flex;
             gap: 15px;
@@ -353,6 +353,7 @@
             border: 2px solid #ffcad9;
             padding: 3px;
             box-sizing: border-box;
+            transition: all 0.3s ease;
         }
 
         /* Custom Text Message in Middle */
@@ -474,7 +475,7 @@
                 Your browser does not support video playback.
             </video>
 
-            <!-- VIDEO 2 (Messi Special Video - initially hidden) -->
+            <!-- VIDEO 2 (Messi Special Video) -->
             <video id="messiVideo" controls playsinline preload="auto" style="display: none;">
                 <source src="messi_video.mp4" type="video/mp4">
                 Your browser does not support video playback.
@@ -485,11 +486,11 @@
                 
                 <!-- LEFT COLUMN: 5 PHOTOS -->
                 <div class="photo-column">
-                    <img src="photo1.jpg" alt="Memory 1" class="side-photo">
-                    <img src="photo2.jpg" alt="Memory 2" class="side-photo">
-                    <img src="photo3.jpg" alt="Memory 3" class="side-photo">
-                    <img src="photo4.jpg" alt="Memory 4" class="side-photo">
-                    <img src="photo5.jpg" alt="Memory 5" class="side-photo">
+                    <img id="img1" src="photo1.jpg" alt="Memory 1" class="side-photo">
+                    <img id="img2" src="photo2.jpg" alt="Memory 2" class="side-photo">
+                    <img id="img3" src="photo3.jpg" alt="Memory 3" class="side-photo">
+                    <img id="img4" src="photo4.jpg" alt="Memory 4" class="side-photo">
+                    <img id="img5" src="photo5.jpg" alt="Memory 5" class="side-photo">
                 </div>
                 
                 <!-- FULL TEXT CONTAINER -->
@@ -506,17 +507,17 @@
 
                 <!-- RIGHT COLUMN: 5 PHOTOS -->
                 <div class="photo-column">
-                    <img src="photo6.jpg" alt="Memory 6" class="side-photo">
-                    <img src="photo7.jpg" alt="Memory 7" class="side-photo">
-                    <img src="photo8.jpg" alt="Memory 8" class="side-photo">
-                    <img src="photo9.jpg" alt="Memory 9" class="side-photo">
-                    <img src="photo10.jpg" alt="Memory 10" class="side-photo">
+                    <img id="img6" src="photo6.jpg" alt="Memory 6" class="side-photo">
+                    <img id="img7" src="photo7.jpg" alt="Memory 7" class="side-photo">
+                    <img id="img8" src="photo8.jpg" alt="Memory 8" class="side-photo">
+                    <img id="img9" src="photo9.jpg" alt="Memory 9" class="side-photo">
+                    <img id="img10" src="photo10.jpg" alt="Memory 10" class="side-photo">
                 </div>
             </div>
 
             <!-- 3. THIRD PHOTO BELOW -->
             <div class="photo-bottom-container">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD-j6EGE-0j360d-hXnUdFxF27xGSHVuzzVYjFNrPbAb4oAA_aka9gBhk&s=10" alt="Special Memory" class="bottom-photo">
+                <img id="imgBottom" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD-j6EGE-0j360d-hXnUdFxF27xGSHVuzzVYjFNrPbAb4oAA_aka9gBhk&s=10" alt="Special Memory" class="bottom-photo">
             </div>
 
         </div>
@@ -659,7 +660,36 @@
             initGlitterTrail();
         });
 
-        /* --- 3. CARD & DUAL VIDEO INTERACTION LOGIC --- */
+        /* --- 3. PHOTO LISTS FOR MAIN VS MESSI --- */
+        const mainPhotos = [
+            "photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg",
+            "photo6.jpg", "photo7.jpg", "photo8.jpg", "photo9.jpg", "photo10.jpg"
+        ];
+
+        // ⚽ ALL 10 UNIQUE MESSI IMAGE URLS INTEGRATED DIRECTLY!
+        const messiPhotos = [
+            "https://static01.nyt.com/athletic/uploads/wp/2026/06/17073804/GettyImages-2281374088-1-scaled.jpg",
+            "https://english.cdn.zeenews.com/sites/default/files/2023/08/12/1261334-untitled-design-2023-08-12t092717.114.png",
+            "https://c4.wallpaperflare.com/wallpaper/1001/743/752/argentina-fifa-world-cup-lionel-messi-hd-wallpaper-preview.jpg",
+            "https://wallpapercave.com/wp/wp4843956.jpg",
+            "https://i.pinimg.com/736x/cf/e5/cd/cfe5cd47a53a1c62390585d7ddb965e0.jpg",
+            "https://wallpapercat.com/w/full/1/7/1/191776-2560x1440-desktop-hd-lionel-messi-wallpaper-photo.jpg",
+            "https://cdn.wallpapersafari.com/82/1/C2Weln.jpg",
+            "https://i.pinimg.com/736x/65/58/54/6558542e4e2fa7e4c39f82c2df620095.jpg",
+            "https://wgno.com/wp-content/uploads/sites/2/2022/12/52700583d80b4a67b76078888d7a2f02.jpg?strip=1",
+            "https://images.mlssoccer.com/image/private/t_editorial_landscape_8_desktop_mobile/mls/ot1pjskytmzjwsqlamwr.png"
+        ];
+
+        function updateSidePhotos(photoArray) {
+            for (let i = 1; i <= 10; i++) {
+                const imgElem = document.getElementById("img" + i);
+                if (imgElem && photoArray[i - 1]) {
+                    imgElem.src = photoArray[i - 1];
+                }
+            }
+        }
+
+        /* --- 4. CARD & DUAL VIDEO / DUAL PHOTO LOGIC --- */
         const card = document.getElementById('myCard');
         const wowPopup = document.getElementById('wow-popup');
         const mediaSection = document.getElementById('media-section');
@@ -676,7 +706,7 @@
             if (!isCardFlipped) {
                 this.style.transform = "rotateY(180deg)";
                 isCardFlipped = true;
-                hasFlippedMainLetter = true; // Unlocks Messi button permanently
+                hasFlippedMainLetter = true;
 
                 setTimeout(() => {
                     wowPopup.style.display = 'flex';
@@ -704,10 +734,12 @@
             mediaSection.style.display = 'flex';
 
             if (mode === 'messi') {
-                // Show Messi video, hide video 1
+                // Swap photos to Messi photos
+                updateSidePhotos(messiPhotos);
+
                 video1.style.display = 'none';
                 video1.pause();
-                
+
                 messiVideo.style.display = 'block';
                 mediaTitle.textContent = "MESSI SPECIAL! 🐐⚽";
 
@@ -721,7 +753,9 @@
                 }, 100);
 
             } else {
-                // Show Main video 1, hide Messi video
+                // Swap photos back to original main photos
+                updateSidePhotos(mainPhotos);
+
                 messiVideo.style.display = 'none';
                 messiVideo.pause();
 
